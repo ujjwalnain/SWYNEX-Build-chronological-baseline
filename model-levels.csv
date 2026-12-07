@@ -1,0 +1,4 @@
+sku,last_training_date,training_observations,window,last_value,moving_average
+SKU-01,2026-02-12,43,7,29,30.142857142857142
+SKU-02,2026-02-12,43,7,31,33.285714285714285
+SKU-03,2026-02-12,43,7,37,31.714285714285715

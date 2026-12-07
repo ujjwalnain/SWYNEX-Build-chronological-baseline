@@ -1,0 +1,11 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input and global chronological split,43 train dates and 11 holdout dates; 129/31 rows; no date overlap,129 train rows through Feb 12; 31 holdout rows Feb 13-23; 3 SKUs; both models score the same keys,PASS,test-log.txt [T01]
+T02,Empty input,Reject empty input explicitly,ValueError: Input dataset is empty (0 rows),PASS,test-log.txt [T02]
+T03,Invalid moving-average window,Reject a zero-length window,ValueError: Moving-average window must be a positive integer,PASS,test-log.txt [T03]
+T04,Hand-calculated synthetic forecast and error example,Train values 10-60; actuals 70/80; forecasts 60 and 50; MAEs 15 and 25,"DEMO-01: last-value forecasts [60,60], MAE=15; mean forecasts [50,50], MAE=25; RMSE matches hand calculation",PASS,test-log.txt [T04]
+T05,Holdout-value perturbation,Changing future actuals must not change fitted levels or forecasts,All 31 prediction pairs and all 3 fitted levels unchanged after every holdout demand value becomes 999999,PASS,test-log.txt [T05]
+T06,Insufficient training history,Reject a window longer than training history,ValueError: SKU DEMO-01: at least 7 training observations are required; found 6,PASS,test-log.txt [T06]
+T07,Missing input file,Report the missing file without inventing data,FileNotFoundError: not-supplied.csv was not supplied,PASS,test-log.txt [T07]
+T08,Invalid chronological split,Reject train_fraction=1,ValueError: train_fraction must be strictly between 0 and 1,PASS,test-log.txt [T08]
+T09,Pooled metrics with unequal SKU coverage,Pool residuals over 31 observations; do not average per-SKU RMSEs,"Both pooled metrics reconcile to all 31 residuals; per-SKU sample counts are 11,10,10",PASS,test-log.txt [T09]
+T10,New SKU only in holdout,Reject a SKU without training history,ValueError: SKU DEMO-NEW: at least 3 training observations are required; found 0,PASS,test-log.txt [T10]

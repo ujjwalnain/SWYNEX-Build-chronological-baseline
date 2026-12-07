@@ -1,0 +1,77 @@
+{
+  "input_rows": 160,
+  "train_rows": 129,
+  "holdout_rows": 31,
+  "unique_dates": 54,
+  "train_dates": 43,
+  "holdout_dates": 11,
+  "train_start": "2026-01-01",
+  "train_end": "2026-02-12",
+  "holdout_start": "2026-02-13",
+  "holdout_end": "2026-02-23",
+  "train_fraction_requested": 0.8,
+  "moving_average_window": 7,
+  "forecast_protocol": "Fixed origin. Last value and trailing training-window mean stay frozen for the holdout.",
+  "metrics": {
+    "last_value": {
+      "overall": {
+        "n": 31,
+        "mae_units": 4.709677419354839,
+        "rmse_units": 5.808780894806669,
+        "mean_error_units": -1.4193548387096775
+      },
+      "by_sku": {
+        "SKU-01": {
+          "n": 11,
+          "mae_units": 6.181818181818182,
+          "rmse_units": 7.0323925839322605,
+          "mean_error_units": -5.090909090909091
+        },
+        "SKU-02": {
+          "n": 10,
+          "mae_units": 4.2,
+          "rmse_units": 4.898979485566356,
+          "mean_error_units": -2.4
+        },
+        "SKU-03": {
+          "n": 10,
+          "mae_units": 3.6,
+          "rmse_units": 5.118593556827891,
+          "mean_error_units": 3.6
+        }
+      }
+    },
+    "moving_average": {
+      "overall": {
+        "n": 31,
+        "mae_units": 4.221198156682028,
+        "rmse_units": 4.995850812986925,
+        "mean_error_units": -1.9815668202764978
+      },
+      "by_sku": {
+        "SKU-01": {
+          "n": 11,
+          "mae_units": 5.480519480519481,
+          "rmse_units": 6.254942387197616,
+          "mean_error_units": -3.948051948051948
+        },
+        "SKU-02": {
+          "n": 10,
+          "mae_units": 3.4,
+          "rmse_units": 4.272360146861427,
+          "mean_error_units": -0.1142857142857153
+        },
+        "SKU-03": {
+          "n": 10,
+          "mae_units": 3.657142857142857,
+          "rmse_units": 4.010191099319485,
+          "mean_error_units": -1.6857142857142846
+        }
+      }
+    }
+  },
+  "lower_mae_model_on_this_holdout": "moving_average",
+  "selection_note": "Descriptive comparison on one holdout; no hyperparameter tuning or future performance claim.",
+  "missing_dates_policy": "Score observed holdout rows only; do not invent zeros or unobserved dates.",
+  "prepared_input_sha256": "5d4baf500ead12382707bc84f367648f4beb95e6a2161145c3c458c878adc7f9"
+}
